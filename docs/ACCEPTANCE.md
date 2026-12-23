@@ -82,3 +82,7 @@ P3 学生核心 SHA-256：21ff821152d3caa9522e5671268782d1f9048962d37289c20715f2
 ## PPT 复查版本
 
 保留上文历史记录。当前代码和实验版本见 results/p5/metadata.json。运行 python -m unittest discover -s student_tests 和 python run_public_tests.py，结果为 25/25 和 30/30。docs/evidence/review_before.txt、review_after.txt、review_public.txt、review_worker.txt、review_ui.txt、review_replay.txt 分别记录新增用例初测、全量自测、公开测试、进程通信、前端逻辑和数据复核。补充统计见 results/README.md。未执行私有评测、浏览器排版验收、报告撰写或提交。
+
+## GitHub 公开评测
+
+[PR #22](https://github.com/jwentong/final_project/pull/22) 首次公开评测版本 0a66c0e3766e63ed60fba07a85ed6480d0cd7ddc，[机器人反馈](https://github.com/jwentong/final_project/pull/22#issuecomment-7977834743) 为 30/30，基础功能 50.00/50。后续补充报告与记录，student.py 未变。最新评测以 PR 中对应当前提交的反馈为准。
