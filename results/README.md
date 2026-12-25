@@ -39,3 +39,13 @@ python results/p5_plot.py
 - first_wait_s 为首次持续正时间的等待起点，无等待留空。peak_waiting 是持续正时间的队列峰值，queue_task_seconds 为队长随时间的积分。同秒内立即消除的排队不算积压。
 - interrupted_tasks 按任务去重，retry_starts 按追加派发次数计，recovered_success 是遭遇中断后最终按时完成的任务数，不代表与禁用重试相比的全网净增量。
 - delivered_attempt_cost 只计按时成功的最后一次派发。wasted_cost 是总费用减去这部分费用，包括中断和过期产生的无效派发。extra_per_success 用无效费用除以成功数，零成功留空。合并种子时先分别求和再相除。E4 未设置故障，分析故障重试费用应同时查看 E3。
+
+## 故障改派配对对照
+
+运行 `python results/p5_retry_ablation.py`。该脚本使用原版仿真器、E3 输入和冻结权重的 Custom，为六个离线规模各运行五组配对。关闭改派的版本只禁止再次派发故障中断任务，它们保留到原截止时刻。每对均核对输入哈希，开启时的成功数与总成本逐轮对照原 E3 结果，无故障对照两组完全一致。另可使用 `--out` 指定独立复跑目录。
+
+- `p5_retry_ablation/paired_runs.csv` 记录每对种子的成功、费用、单组独有成功及输入哈希。
+- `p5_retry_ablation/task_outcomes.csv` 记录 14,400 条配对任务的终态和中断标记。
+- `p5_retry_ablation/summary.csv` 汇总六种离线规模的净交付数、净百分点和种子间极值。
+
+每组的净交付增量为开启改派时成功数减关闭改派时成功数。在 12 个节点离线时，开启组有 47 个中断后成功的任务，但全体成功数从 2,019 增至 2,027，净增 8 个。原始 E3 数据仍存于 `p5/`。
